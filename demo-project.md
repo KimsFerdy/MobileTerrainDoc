@@ -1,6 +1,6 @@
 # Demo project
 
-A free UE 5.4 Blueprint project with six scenes. Download: **[LINK]**
+A free UE 5.4 Blueprint project with seven scenes. Download: **[LINK]**
 
 | Scene | What it shows |
 |---|---|
@@ -10,5 +10,6 @@ A free UE 5.4 Blueprint project with six scenes. Download: **[LINK]**
 | 04 Quality Levels | A Low/Medium/High/Ultra panel with stat fps |
 | 05 Walkable Infinite | The Third Person character on an infinite terrain, collision streaming |
 | 06 Runtime Edit | Craters, sculpting, painting and healing in game, with a mode HUD and physics balls |
+| 07 Deformer | Boulders roll down a mountain and press ruts into it; click to drop more, wheel for strength |
 
 Each scene has placed cameras for screenshots. Textures are from Poly Haven (CC0).

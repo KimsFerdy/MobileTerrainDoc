@@ -22,6 +22,7 @@ Terrain for Unreal Engine, built for phones first. Sculpt, paint, erode and draw
 | 10 | [Collision and characters](10-collision-and-characters.md) | VIDEO_10 |
 | 11 | [Sharing terrains](11-sharing-terrains.md) | VIDEO_11 |
 | 12 | [Runtime editing: craters, sculpt and paint in game](12-runtime-editing.md) | VIDEO_12 |
+| 13 | [Terrain Deformer: tracks and ruts from anything that moves](13-terrain-deformer.md) | VIDEO_13 |
 | | [FAQ and limits](faq.md) | |
 | | [Demo project](demo-project.md) | |
 

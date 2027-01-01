@@ -1,0 +1,48 @@
+# Terrain Deformer
+
+🎬 [Video](VIDEO_13)
+
+![Boulders leaving ruts](media/13-ruts.png)
+
+Add the **Mobile Terrain Deformer** component to anything that moves, like a boulder, a crate, a cart or a character. While it moves, it presses tracks into the terrain under it. When it stops, it stops pressing. You don't have to wait for physics to put it to sleep.
+
+- The terrain needs a **Mobile Terrain Runtime Edit** component (see [Runtime editing](12-runtime-editing.md)). It's the same edit overlay, so save, load and Restore work on tracks too.
+- The ground only goes down. Pressing the same spot twice does nothing more, so it's safe to run every frame.
+- Ruts get deeper with every pass, down to **Max Depth** below the original ground.
+- Every deformer on a terrain is batched into one edit a few times a second.
+
+![Boulders rolling down a slope](media/13-deformer.gif)
+
+## Settings
+
+| Setting | What it does |
+|---|---|
+| Min Speed | Below this speed (cm/s) nothing is pressed. A boulder settling in place leaves the ground alone |
+| Full Speed | The speed where the dent reaches full Depth. Slower than that, it presses from a quarter depth up to full |
+| Depth | How deep one pass presses at Full Speed |
+| Max Depth | Deepest a rut gets below the original ground |
+| Radius | Dent radius. 0 takes it from the actor's bounds. Keep it at least about 1.5 times the terrain's sample spacing, or the dent is too small to show |
+| Trace Points, Point Spacing | Tracks side by side: 1 for a ball, 2 or more for a cart |
+| Contact Distance | How close to the ground it has to be. Higher counts as in the air and presses nothing |
+| Paint Layer, Paint Strength | Paints a layer along the track, like mud in a rut. -1 paints nothing |
+
+**Is Deforming** and **Get Speed** tell your Blueprint when it's pressing, for dust and sound.
+
+## Press Terrain
+
+The component calls **Press Terrain** on the Runtime Edit component for you. Call it yourself for anything that isn't an actor, like footprints from a bone position or a tank tread point. It takes a location, radius, depth, max depth and an optional paint layer, and it's safe to call every frame.
+
+## Good to know
+
+- `Mobile.Terrain.RuntimeEdit.PressInterval` (default 0.2 s) sets how often presses are sent. Shorter dents sooner, longer rebuilds the collision less often.
+- A dent smaller than the terrain's sample spacing won't show. Use a finer terrain or a bigger radius.
+- It works on finite terrains, like the rest of runtime editing. Infinite terrains come in 3.2.
+
+## Demo
+
+Demo scene 07 Deformer: boulders roll down a mountain and leave ruts with soil painted in. Click the ground to drop another boulder, the mouse wheel sets the Strength (10-300 cm) and H heals the ground.
+
+## Capture
+
+- `13-ruts.png`: demo scene 07, ruts behind the boulders (close camera).
+- `13-deformer.gif`: demo scene 07, boulders rolling down the slope from the start.

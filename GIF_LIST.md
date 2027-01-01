@@ -38,6 +38,18 @@ Tick `[x]` when a file is in place.
 | [ ] | 10-tiles.gif | Collision and characters | Walking while the collision tile count changes |
 | [ ] | 11-export.png | Sharing terrains | The export menu and the `.terrain` file |
 
+## 3.1 additions
+
+Scripted real captures: the demo scene scripts record the PIE window with ffmpeg (`Media/Video/<name>.mp4` in the demo project, kept as the raw), and the GIFs are cut from those. Kims can re-record any of them by hand.
+
+| | File | Page | What to capture |
+|---|---|---|---|
+| [x] | 12-craters.png | Runtime editing | Scene 06, craters with balls rolling in |
+| [x] | 12-modes.gif | Runtime editing | Scene 06, Crater, Sculpt and Paint on the HUD |
+| [x] | 12-heal.gif | Runtime editing | Scene 06, Save, Restore All, Load |
+| [x] | 13-ruts.png | Terrain Deformer | Scene 07, ruts behind the boulders (close camera) |
+| [x] | 13-deformer.gif | Terrain Deformer | Scene 07, boulders rolling down the slope |
+
 ## Fab gallery (1920x1080)
 
 Captions and layout are in `FabListing.md` in the plugin repo, Gallery. Several can be built from the doc captures above.
