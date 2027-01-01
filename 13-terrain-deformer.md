@@ -4,7 +4,7 @@
 
 ![Boulders leaving ruts](media/13-ruts.png)
 
-Add the **Mobile Terrain Deformer** component to anything that moves, like a boulder, a crate, a cart or a character. While it moves, it presses tracks into the terrain under it. When it stops, it stops pressing. You don't have to wait for physics to put it to sleep.
+Add the **Mobile Terrain Deformer** component to anything that moves, like a boulder, a crate, a cart or a character. While it moves, it presses tracks into the terrain under it. When it stops, it stops pressing. You don't have to wait for physics to put it to sleep. When it lands after a fall or a bounce, it presses a dent where it hits, so debris thrown by an explosion leaves marks even on flat ground.
 
 - The terrain needs a **Mobile Terrain Runtime Edit** component (see [Runtime editing](12-runtime-editing.md)). It's the same edit overlay, so save, load and Restore work on tracks too.
 - The ground only goes down. Pressing the same spot twice does nothing more, so it's safe to run every frame.
@@ -25,8 +25,11 @@ Add the **Mobile Terrain Deformer** component to anything that moves, like a bou
 | Trace Points, Point Spacing | Tracks side by side: 1 for a ball, 2 or more for a cart |
 | Contact Distance | How close to the ground it has to be. Higher counts as in the air and presses nothing |
 | Paint Layer, Paint Strength | Paints a layer along the track, like mud in a rut. -1 paints nothing |
+| Impact Press | Presses a dent where it lands. On by default |
+| Impact Min Speed | How hard it has to land to dent (cm/s). Rolling and settling stay below it. Rolling off a steep slope onto flat ground can count as a landing, more often at low frame rates |
+| Impact Depth | How deep a landing at Full Speed presses. 0 uses Depth. Softer landings press from a quarter depth up to full |
 
-**Is Deforming** and **Get Speed** tell your Blueprint when it's pressing, for dust and sound.
+**Is Deforming** and **Get Speed** tell your Blueprint when it's pressing, and **Is Impact** when a landing just pressed, for dust and thuds.
 
 ## Press Terrain
 
@@ -36,6 +39,7 @@ The component calls **Press Terrain** on the Runtime Edit component for you. Cal
 
 - `Mobile.Terrain.RuntimeEdit.PressInterval` (default 0.2 s) sets how often presses are sent. Shorter dents sooner, longer rebuilds the collision less often.
 - A dent smaller than the terrain's sample spacing won't show. Use a finer terrain or a bigger radius.
+- A physics ball has no rolling resistance, so it rolls away on the slightest tilt and keeps pressing once it's past Min Speed. Give anything meant to stay put some Angular Damping.
 - It works on finite terrains, like the rest of runtime editing. Infinite terrains come in 3.2.
 
 ## Demo
