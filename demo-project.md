@@ -1,6 +1,6 @@
 # Demo project
 
-A free UE 5.4 Blueprint project with seven scenes. Download: **[LINK]**
+A free UE 5.9 Blueprint project with seven scenes. Download: **[LINK]**
 
 | Scene | What it shows |
 |---|---|
