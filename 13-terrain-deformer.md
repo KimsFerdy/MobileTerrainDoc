@@ -37,7 +37,7 @@ The component calls **Press Terrain** on the Runtime Edit component for you. Cal
 
 ## Good to know
 
-- `Mobile.Terrain.RuntimeEdit.PressInterval` (default 0.2 s) sets how often presses are sent. Shorter dents sooner, longer rebuilds the collision less often.
+- **Press Interval** (Project Settings > Mobile > Terrain, per quality level) sets how often presses are sent: 0.5 s on Low and Medium, 0.2 s on High and Ultra. Each send rewrites the terrain textures, which is costly on phones, so longer means fewer hitches but ruts that appear later. `Mobile.Terrain.RuntimeEdit.PressInterval` overrides it for every level.
 - A dent smaller than the terrain's sample spacing won't show. Use a finer terrain or a bigger radius.
 - A physics ball has no rolling resistance, so it rolls away on the slightest tilt and keeps pressing once it's past Min Speed. Give anything meant to stay put some Angular Damping.
 - It works on finite terrains, like the rest of runtime editing. Infinite terrains come in 3.2.
